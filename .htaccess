@@ -1,0 +1,61 @@
+Options -Indexes
+DirectoryIndex index.php
+ServerSignature Off
+
+<FilesMatch "^(config\.php|config\.example\.php|install\.lock|\.env|\.env\..*|composer\.(json|lock)|phpunit\.xml)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(?:sql|md|log|bak|dist|ini|yml|yaml|sh|py|service|zip)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(?:WHAT-IS-NEW-.*|UPGRADE-.*|INSTALL-FIRST|VERSION)\.txt$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Cross-Origin-Resource-Policy "same-site"
+    Header always set X-Permitted-Cross-Domain-Policies "none"
+    Header unset X-Powered-By
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^cache/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^telegram_bot/ - [F,L]
+RewriteRule ^admin/(?:sections/|actions\.php$|header\.php$|footer\.php$) - [F,L]
+RewriteRule ^uploads/.*\.(?:php|phtml|phar|cgi|pl|py|sh)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/avif "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType text/css "access plus 30 days"
+ExpiresByType application/javascript "access plus 30 days"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(?:css|js|png|jpe?g|webp|avif|svg|woff2)$">
+Header set Cache-Control "public, max-age=2592000, immutable"
+</FilesMatch>
+</IfModule>
