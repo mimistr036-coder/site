@@ -11,6 +11,7 @@ Dead Message — веб-мессенджер в духе Telegram: единый 
 - `profile.html` — настройки профиля; администратору доступна ссылка в панель.
 - `about.html` — информация о приватности.
 - `admin.html` — сводка, роли/блокировки/удаление пользователей, модерация сообщений, управление чатами, объявления, регистрация, журнал действий и загрузка кастомных эмодзи.
+- `icons.svg` — локальный набор Lucide SVG-иконок (лицензия в `assets/LUCIDE-LICENSE.txt`).
 - `supabase-client.js` — URL проекта и только публичный anon key. Secret/service-role ключ в клиентский код добавлять нельзя.
 
 Фото, MP4, аудио/голосовые, PDF, текстовые файлы и кастомные эмодзи хранятся в закрытых Supabase Storage bucket. Стандартные эмодзи отображаются локальным Apple-style sprite pack 16.0 из `emoji-datasource-apple`; спрайт и индекс включены в репозиторий, сведения об источнике и правах — `assets/APPLE-EMOJI-LICENSE.txt`. Администраторы могут видеть содержимое сообщений в панели модерации. Звонки, сквозное шифрование и секретные/исчезающие чаты пока не реализованы.
@@ -28,7 +29,7 @@ Dead Message — веб-мессенджер в духе Telegram: единый 
 
 ## Публикация на GitHub Pages
 
-Workflow `.github/workflows/pages.yml` публикует HTML/CSS/JS, SVG-иконки и локальный Apple-style emoji sprite с данными при push в `main` или ручном запуске; SQL и документация не выкладываются.
+Workflow `.github/workflows/pages.yml` публикует HTML/CSS/JS, Lucide SVG-иконки и локальный Apple-style emoji sprite с данными при push в `main` или ручном запуске; SQL и документация не выкладываются.
 
 1. GitHub → **Settings → Pages** → источник **GitHub Actions**.
 2. Перенеси изменения в `main` и дождись успешного workflow во вкладке **Actions**.

@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=5">
-  <script type="module" src="app.js?v=7"></script>
+  <script type="module" src="app.js?v=8"></script>
   <script type="module" src="site-notice.js?v=3"></script>
-  <link rel="stylesheet" href="refresh-ui.css?v=1">
+  <link rel="stylesheet" href="refresh-ui.css?v=2">
 </head>
-<body class="chat-page">
+<body class="chat-page"><script>try{if(localStorage.getItem('dead-message-theme')==='dark')document.body.classList.add('chat-dark')}catch(_){}</script>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <main class="app-shell">
-    <nav class="app-rail" aria-label="Разделы"><a class="rail-brand" href="messages.html" title="Dead Message"><span class="brand-mark"><i></i><i></i><i></i></span></a><a class="rail-link active" href="messages.html" aria-label="Сообщения" title="Сообщения"><svg><use href="icons.svg#i-chat"/></svg></a><a class="rail-link" href="people.html" aria-label="Контакты" title="Контакты"><svg><use href="icons.svg#i-users"/></svg></a><a class="rail-link" href="profile.html" aria-label="Профиль" title="Профиль"><svg><use href="icons.svg#i-user"/></svg></a><a class="rail-link hidden" id="adminRailLink" href="admin.html" aria-label="Администрирование" title="Администрирование"><svg><use href="icons.svg#i-settings"/></svg></a><span class="rail-spacer"></span><button class="rail-link theme-toggle" id="themeToggle" title="Сменить тему" aria-label="Сменить тему"><svg><use href="icons.svg#i-moon"/></svg></button></nav>
+    <nav class="app-rail" aria-label="Разделы"><a class="rail-brand" href="messages.html" title="Dead Message"><span class="brand-mark"><i></i><i></i><i></i></span></a><a class="rail-link active" href="messages.html" aria-label="Сообщения" title="Сообщения"><svg><use href="icons.svg?v=2#i-chat"/></svg></a><a class="rail-link" href="people.html" aria-label="Контакты" title="Контакты"><svg><use href="icons.svg?v=2#i-users"/></svg></a><a class="rail-link" href="profile.html" aria-label="Профиль" title="Профиль"><svg><use href="icons.svg?v=2#i-user"/></svg></a><a class="rail-link hidden" id="adminRailLink" href="admin.html" aria-label="Администрирование" title="Администрирование"><svg><use href="icons.svg?v=2#i-settings"/></svg></a><span class="rail-spacer"></span><button class="rail-link theme-toggle" id="themeToggle" title="Сменить тему" aria-label="Сменить тему"><svg><use href="icons.svg?v=2#i-moon"/></svg></button></nav>
     <aside class="sidebar glass-panel" id="sidebar">
       <header class="brand-row">
         <a class="brand" href="messages.html" aria-label="Dead Message"><span class="brand-mark"><i></i><i></i><i></i></span><span>dead<span class="brand-light">message</span></span></a>
@@ -27,12 +27,12 @@
       <div class="account-strip">
         <div class="avatar avatar-me" id="myAvatar">?</div>
         <div class="account-copy"><strong id="myName">Гость</strong><span id="myStatus">вне сети</span></div>
-        <button class="icon-btn tiny" id="profileBtn" aria-label="Профиль" title="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.09-.02a1.7 1.7 0 0 0-1.74.57l-.06.07h-3.4l-.03-.1a1.7 1.7 0 0 0-1.31-1.23l-.1-.02-1.7-2.94.06-.08a1.7 1.7 0 0 0-.01-1.94l-.06-.08 1.7-2.94.1-.02a1.7 1.7 0 0 0 1.31-1.23l.03-.1h3.4l.06.07a1.7 1.7 0 0 0 1.74.57l.09-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 19.4 15Z"/></svg></button>
+        <button class="icon-btn tiny" id="profileBtn" aria-label="Профиль" title="Профиль"><svg><use href="icons.svg?v=2#i-settings"/></svg></button>
       </div>
-      <nav class="side-nav" aria-label="Основная навигация"><a class="active" href="messages.html"><svg><use href="icons.svg#i-chat"/></svg>Сообщения</a><a href="people.html"><svg><use href="icons.svg#i-users"/></svg>Контакты</a><a href="profile.html"><svg><use href="icons.svg#i-user"/></svg>Профиль</a><a href="admin.html" id="adminNavLink" class="hidden"><svg><use href="icons.svg#i-settings"/></svg>Управление</a><button type="button" class="theme-toggle"><svg><use href="icons.svg#i-moon"/></svg>Тема</button></nav>
+      <nav class="side-nav" aria-label="Основная навигация"><a class="active" href="messages.html"><svg><use href="icons.svg?v=2#i-chat"/></svg>Сообщения</a><a href="people.html"><svg><use href="icons.svg?v=2#i-users"/></svg>Контакты</a><a href="profile.html"><svg><use href="icons.svg?v=2#i-user"/></svg>Профиль</a><a href="admin.html" id="adminNavLink" class="hidden"><svg><use href="icons.svg?v=2#i-settings"/></svg>Управление</a><button type="button" class="theme-toggle"><svg><use href="icons.svg?v=2#i-moon"/></svg>Тема</button></nav>
       <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="chatSearch" type="search" placeholder="Поиск по чатам" autocomplete="off"><kbd>⌘ K</kbd></div>
       <div class="list-heading"><span>СООБЩЕНИЯ</span><button id="filterUnread" class="text-filter">все</button></div>
-      <div class="chat-list" id="chatList"><div class="list-empty"><span class="empty-orbit"><svg><use href="icons.svg#i-chat"/></svg></span><p>Пока здесь тихо</p><small>Найди человека, чтобы начать разговор.</small><button class="soft-button" id="firstChatBtn">Новый диалог <svg class="ui-icon"><use href="icons.svg#i-arrow-right"/></svg></button></div></div>
+      <div class="chat-list" id="chatList"><div class="list-empty"><span class="empty-orbit"><svg><use href="icons.svg?v=2#i-chat"/></svg></span><p>Пока здесь тихо</p><small>Найди человека, чтобы начать разговор.</small><button class="soft-button" id="firstChatBtn">Новый диалог <svg class="ui-icon"><use href="icons.svg?v=2#i-arrow-right"/></svg></button></div></div>
       <footer class="sidebar-footer"><span class="secure-dot"></span> личное пространство <span class="footer-version">v1.0</span></footer>
     </aside>
 
@@ -40,28 +40,28 @@
       <div class="topbar" id="topbar">
         <button class="icon-btn show-sidebar" id="showSidebar" aria-label="Открыть список"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <div class="chat-person" id="chatPerson"><div class="avatar avatar-muted">·</div><div><strong>Тихая связь</strong><span>только ты и твои мысли</span></div></div>
-        <div class="top-actions"><button class="icon-btn" id="messageSearchBtn" aria-label="Поиск по сообщениям" title="Поиск"><svg><use href="icons.svg#i-search"/></svg></button><button class="icon-btn" id="notificationBtn" aria-label="Уведомления" title="Включить уведомления"><svg><use href="icons.svg#i-bell"/></svg></button><button class="icon-btn" id="chatInfoBtn" aria-label="Информация о чате" title="Информация"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button><button class="icon-btn" id="signOutBtn" aria-label="Выйти" title="Выйти"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button></div>
+        <div class="top-actions"><button class="icon-btn" id="messageSearchBtn" aria-label="Поиск по сообщениям" title="Поиск"><svg><use href="icons.svg?v=2#i-search"/></svg></button><button class="icon-btn" id="notificationBtn" aria-label="Уведомления" title="Включить уведомления"><svg><use href="icons.svg?v=2#i-bell"/></svg></button><button class="icon-btn" id="chatInfoBtn" aria-label="Информация о чате" title="Информация"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button><button class="icon-btn" id="signOutBtn" aria-label="Выйти" title="Выйти"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button></div>
       </div>
-      <div class="pinned-banner hidden" id="pinnedBanner"><span class="pin-symbol"><svg><use href="icons.svg#i-pin"/></svg></span><button id="pinnedOpen"><b>Закреплённое сообщение</b><small id="pinnedText"></small></button><button class="pin-close" id="unpinMessage" aria-label="Открепить">×</button></div>
+      <div class="pinned-banner hidden" id="pinnedBanner"><span class="pin-symbol"><svg><use href="icons.svg?v=2#i-pin"/></svg></span><button id="pinnedOpen"><b>Закреплённое сообщение</b><small id="pinnedText"></small></button><button class="pin-close" id="unpinMessage" aria-label="Открепить">×</button></div>
       <div class="welcome" id="welcome">
-        <div class="empty-chat-illustration"><span><svg><use href="icons.svg#i-chat"/></svg></span><i></i><i></i><i></i></div>
+        <div class="empty-chat-illustration"><span><svg><use href="icons.svg?v=2#i-chat"/></svg></span><i></i><i></i><i></i></div>
         <p class="eyebrow">DEAD MESSAGE</p>
         <h1>Выбери <em>чат</em></h1>
         <p class="welcome-copy">Здесь появятся твои личные и групповые разговоры.</p>
-        <button class="primary-button" id="welcomeNewChat"><svg><use href="icons.svg#i-plus"/></svg> Новый чат</button>
+        <button class="primary-button" id="welcomeNewChat"><svg><use href="icons.svg?v=2#i-plus"/></svg> Новый чат</button>
       </div>
       <div class="message-area hidden" id="messageArea">
         <div class="date-divider"><span id="dateLabel">сегодня</span></div>
         <div class="messages" id="messages"></div>
       </div>
       <div class="reply-banner hidden" id="replyBanner"><span><b id="replyAuthor">Ответ</b><small id="replyText"></small></span><button type="button" id="cancelReply" aria-label="Отменить ответ">×</button></div>
-      <div class="emoji-picker hidden" id="emojiPicker"><div class="emoji-picker-head"><strong>Эмодзи</strong><label><svg><use href="icons.svg#i-search"/></svg><input type="search" id="emojiSearch" placeholder="Поиск эмодзи"></label></div><div class="emoji-categories" id="emojiCategories"><button class="selected" data-emoji-category="recent" title="Недавние"><svg><use href="icons.svg#i-clock"/></svg></button><button data-emoji-category="faces" title="Смайлы"><svg><use href="icons.svg#i-smile"/></svg></button><button data-emoji-category="people" title="Люди"><svg><use href="icons.svg#i-user"/></svg></button><button data-emoji-category="animals" title="Животные"><svg><use href="icons.svg#i-paw"/></svg></button><button data-emoji-category="food" title="Еда"><svg><use href="icons.svg#i-utensils"/></svg></button><button data-emoji-category="travel" title="Путешествия"><svg><use href="icons.svg#i-plane"/></svg></button><button data-emoji-category="activities" title="Активности"><svg><use href="icons.svg#i-gamepad"/></svg></button><button data-emoji-category="objects" title="Предметы"><svg><use href="icons.svg#i-settings"/></svg></button><button data-emoji-category="symbols" title="Символы"><svg><use href="icons.svg#i-hash"/></svg></button><button data-emoji-category="flags" title="Флаги"><svg><use href="icons.svg#i-globe"/></svg></button><button data-emoji-category="custom" title="Мои эмодзи"><svg><use href="icons.svg#i-plus"/></svg></button></div><div class="emoji-grid" id="emojiGrid"></div><div class="emoji-attribution">Apple-style emoji artwork · emoji-datasource-apple</div></div>
+      <div class="emoji-picker hidden" id="emojiPicker"><div class="emoji-picker-head"><strong>Эмодзи</strong><label><svg><use href="icons.svg?v=2#i-search"/></svg><input type="search" id="emojiSearch" placeholder="Поиск эмодзи"></label></div><div class="emoji-categories" id="emojiCategories"><button class="selected" data-emoji-category="recent" title="Недавние"><svg><use href="icons.svg?v=2#i-clock"/></svg></button><button data-emoji-category="faces" title="Смайлы"><svg><use href="icons.svg?v=2#i-smile"/></svg></button><button data-emoji-category="people" title="Люди"><svg><use href="icons.svg?v=2#i-user"/></svg></button><button data-emoji-category="animals" title="Животные"><svg><use href="icons.svg?v=2#i-paw"/></svg></button><button data-emoji-category="food" title="Еда"><svg><use href="icons.svg?v=2#i-utensils"/></svg></button><button data-emoji-category="travel" title="Путешествия"><svg><use href="icons.svg?v=2#i-plane"/></svg></button><button data-emoji-category="activities" title="Активности"><svg><use href="icons.svg?v=2#i-gamepad"/></svg></button><button data-emoji-category="objects" title="Предметы"><svg><use href="icons.svg?v=2#i-settings"/></svg></button><button data-emoji-category="symbols" title="Символы"><svg><use href="icons.svg?v=2#i-hash"/></svg></button><button data-emoji-category="flags" title="Флаги"><svg><use href="icons.svg?v=2#i-globe"/></svg></button><button data-emoji-category="custom" title="Мои эмодзи"><svg><use href="icons.svg?v=2#i-plus"/></svg></button></div><div class="emoji-grid" id="emojiGrid"></div><div class="emoji-attribution">Apple-style emoji artwork · emoji-datasource-apple</div></div>
       <form class="composer hidden" id="composer">
         <input id="fileInput" type="file" hidden accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,audio/webm,audio/ogg,audio/mpeg,audio/mp4,application/pdf,text/plain">
-        <button type="button" class="composer-attach" id="attachBtn" aria-label="Прикрепить файл" title="Прикрепить файл"><svg><use href="icons.svg#i-paperclip"/></svg></button>
+        <button type="button" class="composer-attach" id="attachBtn" aria-label="Прикрепить файл" title="Прикрепить файл"><svg><use href="icons.svg?v=2#i-paperclip"/></svg></button>
         <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Напиши что-нибудь…" aria-label="Сообщение"></textarea>
-        <button type="button" class="composer-extra" id="emojiBtn" aria-label="Добавить эмодзи" title="Эмодзи"><svg><use href="icons.svg#i-smile"/></svg></button>
-        <button type="button" class="composer-extra record-btn" id="recordBtn" aria-label="Записать голосовое" title="Записать голосовое"><svg><use href="icons.svg#i-mic"/></svg></button>
+        <button type="button" class="composer-extra" id="emojiBtn" aria-label="Добавить эмодзи" title="Эмодзи"><svg><use href="icons.svg?v=2#i-smile"/></svg></button>
+        <button type="button" class="composer-extra record-btn" id="recordBtn" aria-label="Записать голосовое" title="Записать голосовое"><svg><use href="icons.svg?v=2#i-mic"/></svg></button>
         <span class="composer-hint">Enter ↵</span><button class="send-button" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="m5 12 14-7-4.5 14-3-5-6.5-2Z"/><path d="m11.5 14 3.5-4"/></svg></button>
       </form>
       <div class="attachment-hint" id="attachmentHint"></div>
@@ -79,7 +79,7 @@
         <label class="register-only hidden">Твой username<input id="username" type="text" minlength="3" maxlength="24" placeholder="например, alex_01" autocomplete="username"><small>Латиница, цифры и _ · от 3 до 24 символов</small></label>
         <label>Email<input id="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
         <label>Пароль<input id="password" type="password" required minlength="6" placeholder="Не меньше 6 символов" autocomplete="current-password"></label>
-        <p class="form-error" id="authError"></p><button class="primary-button full" id="authSubmit">Войти <svg class="ui-icon"><use href="icons.svg#i-arrow-right"/></svg></button>
+        <p class="form-error" id="authError"></p><button class="primary-button full" id="authSubmit">Войти <svg class="ui-icon"><use href="icons.svg?v=2#i-arrow-right"/></svg></button>
       </form>
       <p class="auth-switch" id="authSwitch">Впервые здесь? <button type="button" id="authModeToggle">Создать аккаунт</button></p>
       <p class="fine-print">Продолжая, ты соглашаешься общаться бережно.</p>
@@ -99,7 +99,7 @@
   <div class="modal-backdrop hidden" id="profileModal">
     <section class="modal-card profile-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
       <button class="modal-close" data-close="profileModal" aria-label="Закрыть">×</button><p class="eyebrow">ТВОЙ ПРОФИЛЬ</p><h2 id="profileTitle">Немного о себе</h2>
-      <form id="profileForm" class="auth-form"><label>Имя<input id="profileName" type="text" maxlength="48"></label><label>О себе<input id="profileAbout" type="text" maxlength="120" placeholder="Пара слов, если хочется"></label><p class="form-error" id="profileError"></p><button class="primary-button full">Сохранить <svg class="ui-icon"><use href="icons.svg#i-check"/></svg></button></form>
+      <form id="profileForm" class="auth-form"><label>Имя<input id="profileName" type="text" maxlength="48"></label><label>О себе<input id="profileAbout" type="text" maxlength="120" placeholder="Пара слов, если хочется"></label><p class="form-error" id="profileError"></p><button class="primary-button full">Сохранить <svg class="ui-icon"><use href="icons.svg?v=2#i-check"/></svg></button></form>
       <button class="danger-link" id="profileSignOut">Выйти из аккаунта</button>
     </section>
   </div>

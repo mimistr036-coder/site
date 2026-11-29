@@ -26,7 +26,7 @@ async function init(){
     const initials=data.display_name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
     ['summaryName','profileCardName'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=data.display_name});
     ['profileAvatar','profileAvatarLarge'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=initials});
-    const btn=e.submitter;btn.innerHTML='Сохранено <svg class="ui-icon"><use href="icons.svg#i-check"/></svg>';setTimeout(()=>btn.innerHTML='Сохранить изменения <svg class="ui-icon"><use href="icons.svg#i-check"/></svg>',1800);
+    const btn=e.submitter;btn.innerHTML='Сохранено <svg class="ui-icon"><use href="icons.svg?v=2#i-check"/></svg>';setTimeout(()=>btn.innerHTML='Сохранить изменения <svg class="ui-icon"><use href="icons.svg?v=2#i-check"/></svg>',1800);
   });
   $('#logoutButton').addEventListener('click',async()=>{await supabase.auth.signOut();location.href='index.html'});
 }

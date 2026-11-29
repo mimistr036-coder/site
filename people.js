@@ -1,6 +1,6 @@
 import { supabase } from './supabase-client.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon=(name)=>`<svg class="ui-icon"><use href="icons.svg#i-${name}"/></svg>`;
+const icon=(name)=>`<svg class="ui-icon"><use href="icons.svg?v=2#i-${name}"/></svg>`;
 const color=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#8174e8';let timer,groupTimer;const selected=new Map();
 function avatar(p){return `<span class="avatar" style="background:linear-gradient(145deg,${color(p.avatar_color)},#34364b)">${esc((p.display_name||p.username||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</span>`}
 function empty(box,text){box.innerHTML=`<div class="search-prompt">${esc(text)}</div>`}
