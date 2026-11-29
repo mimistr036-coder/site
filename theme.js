@@ -1,5 +1,5 @@
 import { supabase } from './supabase-client.js';
-const icon=(name)=>`<svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=2#i-${name}"></use></svg>`;
+const icon=(name)=>`<svg class="ui-icon" aria-hidden="true"><use href="icons.svg?v=3#i-${name}"></use></svg>`;
 const buttons=[...document.querySelectorAll('.theme-toggle')];let theme='light',user=null;
 function apply(value){theme=value==='dark'?'dark':'light';document.body.classList.toggle('chat-dark',theme==='dark');localStorage.setItem('dead-message-theme',theme);buttons.forEach(button=>{button.innerHTML=icon(theme==='dark'?'sun':'moon');button.title=theme==='dark'?'Светлая тема':'Тёмная тема';button.setAttribute('aria-label',button.title)})}
 buttons.forEach(button=>button.addEventListener('click',async()=>{const next=theme==='dark'?'light':'dark';apply(next);if(user)await supabase.from('user_settings').upsert({user_id:user.id,theme:next,updated_at:new Date().toISOString()},{onConflict:'user_id'});else localStorage.setItem('dead-message-theme',next)}));
