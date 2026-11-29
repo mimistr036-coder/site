@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10121a">
+  <meta name="description" content="Dead Message — личные разговоры без лишнего шума.">
+  <title>Dead Message — тихое место для своих</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js?v=4"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <aside class="sidebar glass-panel" id="sidebar">
+      <header class="brand-row">
+        <a class="brand" href="index.html" aria-label="Dead Message"><span class="brand-mark"><i></i><i></i><i></i></span><span>dead<span class="brand-light">message</span></span></a>
+        <button class="icon-btn mobile-back" id="closeSidebar" aria-label="Закрыть список">×</button>
+        <button class="icon-btn new-chat" id="newChatBtn" aria-label="Новый чат" title="Новый чат"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </header>
+      <div class="account-strip">
+        <div class="avatar avatar-me" id="myAvatar">?</div>
+        <div class="account-copy"><strong id="myName">Гость</strong><span id="myStatus">вне сети</span></div>
+        <button class="icon-btn tiny" id="profileBtn" aria-label="Профиль" title="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.09-.02a1.7 1.7 0 0 0-1.74.57l-.06.07h-3.4l-.03-.1a1.7 1.7 0 0 0-1.31-1.23l-.1-.02-1.7-2.94.06-.08a1.7 1.7 0 0 0-.01-1.94l-.06-.08 1.7-2.94.1-.02a1.7 1.7 0 0 0 1.31-1.23l.03-.1h3.4l.06.07a1.7 1.7 0 0 0 1.74.57l.09-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 19.4 15Z"/></svg></button>
+      </div>
+      <nav class="side-nav" aria-label="Основная навигация"><a href="index.html"><span>⌂</span>Главная</a><a class="active" href="messages.html"><span>◌</span>Сообщения</a><a href="people.html"><span>✳</span>Люди</a><a href="profile.html"><span>◉</span>Профиль</a></nav>
+      <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="chatSearch" type="search" placeholder="Поиск по чатам" autocomplete="off"><kbd>⌘ K</kbd></div>
+      <div class="list-heading"><span>СООБЩЕНИЯ</span><button id="filterUnread" class="text-filter">все</button></div>
+      <div class="chat-list" id="chatList"><div class="list-empty"><span class="empty-orbit">✳</span><p>Пока здесь тихо</p><small>Найди человека, чтобы начать разговор.</small><button class="soft-button" id="firstChatBtn">Новый диалог <span>↗</span></button></div></div>
+      <footer class="sidebar-footer"><span class="secure-dot"></span> личное пространство <span class="footer-version">v1.0</span></footer>
+    </aside>
+
+    <section class="conversation glass-panel" id="conversation">
+      <div class="topbar" id="topbar">
+        <button class="icon-btn show-sidebar" id="showSidebar" aria-label="Открыть список"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="chat-person" id="chatPerson"><div class="avatar avatar-muted">·</div><div><strong>Тихая связь</strong><span>только ты и твои мысли</span></div></div>
+        <div class="top-actions"><button class="icon-btn" id="chatInfoBtn" aria-label="Информация о чате" title="Информация"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button><button class="icon-btn" id="signOutBtn" aria-label="Выйти" title="Выйти"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button></div>
+      </div>
+      <div class="welcome" id="welcome">
+        <div class="welcome-art"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core"><span class="brand-mark large"><i></i><i></i><i></i></span></div><span class="spark spark-a">✳</span><span class="spark spark-b">·</span><span class="spark spark-c">✦</span></div>
+        <p class="eyebrow">СВОИ. БЕЗ ЛИШНЕГО.</p>
+        <h1>Слова остаются<br><em>между нами.</em></h1>
+        <p class="welcome-copy">Создай тихое пространство для своих разговоров.<br>Просто, бережно и без шума вокруг.</p>
+        <button class="primary-button" id="welcomeNewChat">Начать разговор <span>↗</span></button>
+        <div class="welcome-foot"><span>◈</span> твои сообщения — только твои</div>
+      </div>
+      <div class="message-area hidden" id="messageArea">
+        <div class="date-divider"><span id="dateLabel">сегодня</span></div>
+        <div class="messages" id="messages"></div>
+      </div>
+      <form class="composer hidden" id="composer">
+        <button type="button" class="composer-attach" id="emojiBtn" aria-label="Добавить символ">＋</button>
+        <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Напиши что-нибудь…" aria-label="Сообщение"></textarea>
+        <span class="composer-hint">Enter ↵</span><button class="send-button" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="m5 12 14-7-4.5 14-3-5-6.5-2Z"/><path d="m11.5 14 3.5-4"/></svg></button>
+      </form>
+      <div class="mobile-safe"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="authModal">
+    <section class="modal-card auth-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" data-close="authModal" aria-label="Закрыть">×</button>
+      <div class="modal-brand"><span class="brand-mark"><i></i><i></i><i></i></span></div>
+      <p class="eyebrow" id="authEyebrow">РАДЫ ТЕБЯ ВИДЕТЬ</p><h2 id="authTitle">Войти в свой круг</h2><p class="modal-subtitle" id="authSubtitle">Один аккаунт — и можно быть на связи.</p>
+      <form id="authForm" class="auth-form">
+        <label class="register-only hidden">Как к тебе обращаться<input id="displayName" type="text" maxlength="48" placeholder="Например, Алекс"></label>
+        <label class="register-only hidden">Твой username<input id="username" type="text" minlength="3" maxlength="24" placeholder="например, alex_01" autocomplete="username"><small>Латиница, цифры и _ · от 3 до 24 символов</small></label>
+        <label>Email<input id="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+        <label>Пароль<input id="password" type="password" required minlength="6" placeholder="Не меньше 6 символов" autocomplete="current-password"></label>
+        <p class="form-error" id="authError"></p><button class="primary-button full" id="authSubmit">Войти <span>↗</span></button>
+      </form>
+      <p class="auth-switch" id="authSwitch">Впервые здесь? <button type="button" id="authModeToggle">Создать аккаунт</button></p>
+      <p class="fine-print">Продолжая, ты соглашаешься общаться бережно.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="peopleModal">
+    <section class="modal-card people-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="peopleTitle">
+      <button class="modal-close" data-close="peopleModal" aria-label="Закрыть">×</button>
+      <p class="eyebrow">НОВАЯ СВЯЗЬ</p><h2 id="peopleTitle">Найти своего</h2><p class="modal-subtitle">Ищи по имени или username.</p>
+      <div class="search-wrap modal-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="peopleSearch" type="search" placeholder="Имя или @username" autocomplete="off"></div>
+      <div id="peopleResults" class="people-results"><div class="search-prompt">Начни вводить имя или username</div></div>
+      <div class="modal-bottom"><span class="secure-dot"></span> Поиск показывает только публичное имя и username</div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="profileModal">
+    <section class="modal-card profile-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <button class="modal-close" data-close="profileModal" aria-label="Закрыть">×</button><p class="eyebrow">ТВОЙ ПРОФИЛЬ</p><h2 id="profileTitle">Немного о себе</h2>
+      <form id="profileForm" class="auth-form"><label>Имя<input id="profileName" type="text" maxlength="48"></label><label>О себе<input id="profileAbout" type="text" maxlength="120" placeholder="Пара слов, если хочется"></label><p class="form-error" id="profileError"></p><button class="primary-button full">Сохранить <span>↗</span></button></form>
+      <button class="danger-link" id="profileSignOut">Выйти из аккаунта</button>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
