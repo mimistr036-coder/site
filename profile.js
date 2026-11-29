@@ -1,33 +1,14 @@
 import { supabase } from './supabase-client.js';
 const $=s=>document.querySelector(s);
-async function init(){
-  const {data:{session}}=await supabase.auth.getSession();
-  if(!session){location.replace('messages.html?auth=login');return}
-  const {data:profile,error}=await supabase.from('profiles').select('*').eq('id',session.user.id).single();
-  if(error){$('#profileError').textContent=error.message;return}
-  const name=profile.display_name||profile.username;
-  const signedUser=$('#signedUser');if(signedUser)signedUser.textContent='@'+profile.username;
-  const {data:isAdmin}=await supabase.rpc('is_site_admin');if(isAdmin)$('#adminLink')?.classList.remove('hidden');
-  const initials=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-  const avatarColor=`linear-gradient(145deg,${/^#[0-9a-f]{6}$/i.test(profile.avatar_color||'')?profile.avatar_color:'#3988e8'},#243957)`;
-  ['profileAvatar','profileAvatarLarge'].forEach(id=>{const el=$('#'+id);if(el){el.textContent=initials;el.style.background=avatarColor}});
-  ['summaryName','profileCardName'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=name});
-  ['summaryUsername','profileCardUsername'].forEach(id=>{const el=$('#'+id);if(el)el.textContent='@'+profile.username});
-  $('#profileName').value=profile.display_name||'';
-  $('#profileUsername').value='@'+profile.username;
-  $('#profileAbout').value=profile.about||'';
-  $('#profileEmail').textContent=`Email аккаунта: ${session.user.email||'не указан'}`;
-  $('#profileForm').addEventListener('submit',async e=>{
-    e.preventDefault();$('#profileError').textContent='';
-    const display_name=$('#profileName').value.trim(),about=$('#profileAbout').value.trim();
-    if(!display_name){$('#profileError').textContent='Укажи имя для профиля.';return}
-    const {data,error}=await supabase.from('profiles').update({display_name,about}).eq('id',session.user.id).select().single();
-    if(error){$('#profileError').textContent=error.message;return}
-    const initials=data.display_name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-    ['summaryName','profileCardName'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=data.display_name});
-    ['profileAvatar','profileAvatarLarge'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=initials});
-    const btn=e.submitter;btn.innerHTML='Сохранено <svg class="ui-icon"><use href="icons.svg?v=2#i-check"/></svg>';setTimeout(()=>btn.innerHTML='Сохранить изменения <svg class="ui-icon"><use href="icons.svg?v=2#i-check"/></svg>',1800);
-  });
-  $('#logoutButton').addEventListener('click',async()=>{await supabase.auth.signOut();location.href='index.html'});
-}
-init();
+let user,profile;
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials=value=>(value||'?').trim().split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()||'?';
+const safeColor=value=>/^#[0-9a-f]{6}$/i.test(value||'')?value:'#3390ec';
+function imageUrl(path){return path?supabase.storage.from('dm-avatars').getPublicUrl(path).data.publicUrl:null}
+function paintAvatar(el,name,path,color){if(!el)return;const src=imageUrl(path);el.style.background=`linear-gradient(145deg,${safeColor(color)},#243957)`;el.innerHTML=`<span>${esc(initials(name))}</span>${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:''}`}
+function renderProfile(data){profile=data;const name=data.display_name||data.username;$('#summaryName').textContent=name;$('#summaryUsername').textContent='@'+data.username;$('#profileCardName').textContent=name;$('#profileCardUsername').textContent='@'+data.username;paintAvatar($('#profileAvatar'),name,data.avatar_path,data.avatar_color);paintAvatar($('#profileAvatarLarge'),name,data.avatar_path,data.avatar_color);$('#profileName').value=data.display_name||'';$('#profileUsername').value='@'+data.username;$('#profileAbout').value=data.about||'';$('#removeProfileAvatar').classList.toggle('hidden',!data.avatar_path);$('#chooseProfileAvatar').textContent=data.avatar_path?'Изменить аватар':'Добавить аватар';$('#profileEmail').innerHTML=`Email аккаунта: <b>${esc(user.email||'не указан')}</b> <span class="email-verification ${user.email_confirmed_at?'verified':'pending'}">${user.email_confirmed_at?'Почта подтверждена':'Ожидает подтверждения'}</span>`}
+async function refreshProfile(){const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).single();if(error)throw error;renderProfile(data)}
+async function uploadAvatar(file){const feedback=$('#avatarFeedback');if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){feedback.textContent='Нужен JPG, PNG или WebP размером до 5 МБ.';return}const button=$('#chooseProfileAvatar');button.disabled=true;feedback.textContent='Загружаем аватар…';let path=null;try{const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';path=`${user.id}/profile/${crypto.randomUUID()}.${ext}`;const {error:uploadError}=await supabase.storage.from('dm-avatars').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;const {data,error}=await supabase.from('profiles').update({avatar_path:path}).eq('id',user.id).select('*').single();if(error)throw error;const old=profile.avatar_path;renderProfile(data);feedback.textContent='Аватар обновлён.';if(old)await supabase.storage.from('dm-avatars').remove([old])}catch(error){if(path)await supabase.storage.from('dm-avatars').remove([path]);feedback.textContent=error.message||'Не удалось загрузить фото.'}finally{button.disabled=false;$('#profileAvatarFile').value=''}}
+async function removeAvatar(){const button=$('#removeProfileAvatar'),feedback=$('#avatarFeedback');button.disabled=true;feedback.textContent='Удаляем…';const old=profile.avatar_path;const {data,error}=await supabase.from('profiles').update({avatar_path:null}).eq('id',user.id).select('*').single();if(error){feedback.textContent=error.message;button.disabled=false;return}renderProfile(data);feedback.textContent='Аватар удалён.';if(old)await supabase.storage.from('dm-avatars').remove([old]);button.disabled=false}
+async function init(){const {data:{session}}=await supabase.auth.getSession();if(!session){location.replace('messages.html?auth=login');return}user=session.user;const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).single();if(error){$('#profileError').textContent=error.message;return}renderProfile(data);const {data:isAdmin}=await supabase.rpc('is_site_admin');if(isAdmin)$('#adminLink')?.classList.remove('hidden');$('#profileForm').addEventListener('submit',async e=>{e.preventDefault();const errorBox=$('#profileError');errorBox.textContent='';const display_name=$('#profileName').value.trim(),about=$('#profileAbout').value.trim();if(!display_name){errorBox.textContent='Укажи имя для профиля.';return}const button=e.submitter;button.disabled=true;try{const {data:updated,error:saveError}=await supabase.from('profiles').update({display_name,about}).eq('id',user.id).select('*').single();if(saveError)throw saveError;renderProfile(updated);button.innerHTML='Сохранено <svg class="ui-icon"><use href="icons.svg?v=2#i-check"/></svg>';setTimeout(()=>{if(button.isConnected){button.innerHTML='Сохранить изменения <svg><use href="icons.svg?v=2#i-check"/></svg>';button.disabled=false}},1600)}catch(error){errorBox.textContent=error.message;button.disabled=false}});$('#chooseProfileAvatar').onclick=()=>$('#profileAvatarFile').click();$('#profileAvatarFile').addEventListener('change',e=>uploadAvatar(e.target.files?.[0]));$('#removeProfileAvatar').onclick=removeAvatar;$('#logoutButton').addEventListener('click',async()=>{await supabase.auth.signOut();location.href='messages.html?auth=login'})}
+init().catch(error=>{const box=$('#profileError');if(box)box.textContent=error.message||'Не удалось загрузить профиль.'});

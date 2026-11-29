@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=5">
-  <script type="module" src="app.js?v=9"></script>
+  <script type="module" src="app.js?v=12"></script>
   <script type="module" src="site-notice.js?v=3"></script>
-  <link rel="stylesheet" href="refresh-ui.css?v=3">
+  <link rel="stylesheet" href="refresh-ui.css?v=4">
 </head>
 <body class="chat-page"><script>try{if(localStorage.getItem('dead-message-theme')==='dark')document.body.classList.add('chat-dark')}catch(_){}</script>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -82,7 +82,7 @@
         <label>Пароль<input id="password" type="password" required minlength="6" placeholder="Не меньше 6 символов" autocomplete="current-password"></label>
         <p class="form-error" id="authError"></p><button class="primary-button full" id="authSubmit">Войти <svg class="ui-icon"><use href="icons.svg?v=2#i-arrow-right"/></svg></button>
       </form>
-      <p class="auth-switch" id="authSwitch">Впервые здесь? <button type="button" id="authModeToggle">Создать аккаунт</button></p>
+      <div class="auth-divider"><span>или</span></div><button class="google-auth-button" type="button" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.24 5.48-4.7 7.18l7.19 5.59c4.2-3.87 6.58-9.57 6.58-17.24Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.79l-7.19-5.59c-2 1.35-4.57 2.13-8.71 2.13-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>Продолжить с Google</button><p class="verify-notice hidden" id="verifyNotice" role="status"></p><button type="button" class="resend-verify hidden" id="resendVerification">Отправить письмо ещё раз</button><p class="auth-switch" id="authSwitch">Впервые здесь? <button type="button" id="authModeToggle">Создать аккаунт</button></p>
       <p class="fine-print">Продолжая, ты соглашаешься общаться бережно.</p>
     </section>
   </div>

@@ -49,3 +49,11 @@ python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
 Открой `http://localhost:8000`. Сборка и backend на веб-хостинге не нужны; браузеру требуется доступ к Supabase и jsDelivr.
+
+
+### Вход Google и подтверждение email
+- Email-регистрация отправляет письмо-подтверждение и не создаёт сессию до перехода по ссылке. В Supabase Auth отключено `Confirm email auto-confirm`; Site URL/redirect allow list настроены на GitHub Pages и локальный dev.
+- Для Google OAuth открой Supabase → Authentication → Providers → Google и добавь OAuth Client ID/Secret из Google Cloud. Redirect URI Google: `https://hbjvxuxjpfhkqzpdoanr.supabase.co/auth/v1/callback`. OAuth-секреты не хранить в репозитории. После включения redirect в приложении возвращает на `messages.html`.
+- До включения Google-провайдера кнопка уже отображается, но вход Google останется недоступен; приложение покажет подсказку настройки.
+- Для надёжной доставки подтверждений настрой SMTP в Supabase Auth → SMTP Settings. Если SMTP не задан, встроенная отправка Supabase ограничена и может не доставлять письма всем пользователям.
+- Аватары профилей и групп хранятся в публичном bucket `dm-avatars` (JPG/PNG/WebP до 5 МБ). Запись разрешена только владельцу соответствующей папки; менять аватар группы может создатель группы. Миграция: `database-v4-avatars.sql`.
