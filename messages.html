@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js?v=4"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script type="module" src="app.js?v=5"></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -37,8 +37,9 @@
       <div class="topbar" id="topbar">
         <button class="icon-btn show-sidebar" id="showSidebar" aria-label="Открыть список"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <div class="chat-person" id="chatPerson"><div class="avatar avatar-muted">·</div><div><strong>Тихая связь</strong><span>только ты и твои мысли</span></div></div>
-        <div class="top-actions"><button class="icon-btn" id="chatInfoBtn" aria-label="Информация о чате" title="Информация"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button><button class="icon-btn" id="signOutBtn" aria-label="Выйти" title="Выйти"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button></div>
+        <div class="top-actions"><button class="icon-btn" id="messageSearchBtn" aria-label="Поиск по сообщениям" title="Поиск">⌕</button><button class="icon-btn" id="notificationBtn" aria-label="Уведомления" title="Включить уведомления">♧</button><button class="icon-btn" id="chatInfoBtn" aria-label="Информация о чате" title="Информация"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button><button class="icon-btn" id="signOutBtn" aria-label="Выйти" title="Выйти"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button></div>
       </div>
+      <div class="pinned-banner hidden" id="pinnedBanner"><span>📌</span><button id="pinnedOpen"><b>Закреплённое сообщение</b><small id="pinnedText"></small></button><button class="pin-close" id="unpinMessage" aria-label="Открепить">×</button></div>
       <div class="welcome" id="welcome">
         <div class="welcome-art"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core"><span class="brand-mark large"><i></i><i></i><i></i></span></div><span class="spark spark-a">✳</span><span class="spark spark-b">·</span><span class="spark spark-c">✦</span></div>
         <p class="eyebrow">СВОИ. БЕЗ ЛИШНЕГО.</p>
@@ -51,11 +52,16 @@
         <div class="date-divider"><span id="dateLabel">сегодня</span></div>
         <div class="messages" id="messages"></div>
       </div>
+      <div class="reply-banner hidden" id="replyBanner"><span><b id="replyAuthor">Ответ</b><small id="replyText"></small></span><button type="button" id="cancelReply" aria-label="Отменить ответ">×</button></div>
       <form class="composer hidden" id="composer">
-        <button type="button" class="composer-attach" id="emojiBtn" aria-label="Добавить символ">＋</button>
+        <input id="fileInput" type="file" hidden accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,audio/webm,audio/ogg,audio/mpeg,audio/mp4,application/pdf,text/plain">
+        <button type="button" class="composer-attach" id="attachBtn" aria-label="Прикрепить файл" title="Прикрепить файл">⌁</button>
         <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Напиши что-нибудь…" aria-label="Сообщение"></textarea>
+        <button type="button" class="composer-extra" id="emojiBtn" aria-label="Добавить эмодзи" title="Эмодзи">☺</button>
+        <button type="button" class="composer-extra record-btn" id="recordBtn" aria-label="Записать голосовое" title="Записать голосовое">●</button>
         <span class="composer-hint">Enter ↵</span><button class="send-button" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="m5 12 14-7-4.5 14-3-5-6.5-2Z"/><path d="m11.5 14 3.5-4"/></svg></button>
       </form>
+      <div class="attachment-hint" id="attachmentHint"></div>
       <div class="mobile-safe"></div>
     </section>
   </main>
@@ -94,6 +100,7 @@
       <button class="danger-link" id="profileSignOut">Выйти из аккаунта</button>
     </section>
   </div>
+  <div class="modal-backdrop hidden" id="messageSearchModal"><section class="modal-card search-modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="messageSearchTitle"><button class="modal-close" data-close="messageSearchModal" aria-label="Закрыть">×</button><p class="eyebrow">ПОИСК ПО ИСТОРИИ</p><h2 id="messageSearchTitle">Найти сообщение</h2><p class="modal-subtitle">Поиск работает только в твоих диалогах.</p><div class="search-wrap modal-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="messageSearchQuery" type="search" placeholder="Что ищем?" autocomplete="off"></div><div class="search-results" id="messageSearchResults"><div class="search-prompt">Введи минимум 2 символа</div></div></section></div>
   <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
