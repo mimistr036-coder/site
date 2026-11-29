@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=2">
   <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="site-notice.js?v=1"></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -26,7 +27,7 @@
         <div class="account-copy"><strong id="myName">Гость</strong><span id="myStatus">вне сети</span></div>
         <button class="icon-btn tiny" id="profileBtn" aria-label="Профиль" title="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.09-.02a1.7 1.7 0 0 0-1.74.57l-.06.07h-3.4l-.03-.1a1.7 1.7 0 0 0-1.31-1.23l-.1-.02-1.7-2.94.06-.08a1.7 1.7 0 0 0-.01-1.94l-.06-.08 1.7-2.94.1-.02a1.7 1.7 0 0 0 1.31-1.23l.03-.1h3.4l.06.07a1.7 1.7 0 0 0 1.74.57l.09-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 19.4 15Z"/></svg></button>
       </div>
-      <nav class="side-nav" aria-label="Основная навигация"><a href="index.html"><span>⌂</span>Главная</a><a class="active" href="messages.html"><span>◌</span>Сообщения</a><a href="people.html"><span>✳</span>Люди</a><a href="profile.html"><span>◉</span>Профиль</a></nav>
+      <nav class="side-nav" aria-label="Основная навигация"><a href="index.html"><span>⌂</span>Главная</a><a class="active" href="messages.html"><span>◌</span>Сообщения</a><a href="people.html"><span>✳</span>Люди</a><a href="profile.html"><span>◉</span>Профиль</a><a href="admin.html" id="adminNavLink" class="hidden"><span>⚙</span>Админ-панель</a></nav>
       <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="chatSearch" type="search" placeholder="Поиск по чатам" autocomplete="off"><kbd>⌘ K</kbd></div>
       <div class="list-heading"><span>СООБЩЕНИЯ</span><button id="filterUnread" class="text-filter">все</button></div>
       <div class="chat-list" id="chatList"><div class="list-empty"><span class="empty-orbit">✳</span><p>Пока здесь тихо</p><small>Найди человека, чтобы начать разговор.</small><button class="soft-button" id="firstChatBtn">Новый диалог <span>↗</span></button></div></div>

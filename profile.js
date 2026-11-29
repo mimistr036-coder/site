@@ -7,6 +7,7 @@ async function init(){
   if(error){$('#profileError').textContent=error.message;return}
   const name=profile.display_name||profile.username;
   $('#signedUser').textContent='@'+profile.username;
+  const {data:isAdmin}=await supabase.rpc('is_site_admin');if(isAdmin)$('#adminLink').classList.remove('hidden');
   $('#summaryName').textContent=name;
   $('#summaryUsername').textContent='@'+profile.username;
   $('#profileAvatar').textContent=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
