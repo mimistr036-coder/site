@@ -6,12 +6,13 @@ async function init(){
   const {data:profile,error}=await supabase.from('profiles').select('*').eq('id',session.user.id).single();
   if(error){$('#profileError').textContent=error.message;return}
   const name=profile.display_name||profile.username;
-  $('#signedUser').textContent='@'+profile.username;
-  const {data:isAdmin}=await supabase.rpc('is_site_admin');if(isAdmin)$('#adminLink').classList.remove('hidden');
-  $('#summaryName').textContent=name;
-  $('#summaryUsername').textContent='@'+profile.username;
-  $('#profileAvatar').textContent=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-  $('#profileAvatar').style.background=`linear-gradient(145deg,${/^#[0-9a-f]{6}$/i.test(profile.avatar_color||'')?profile.avatar_color:'#8174e8'},#34364b)`;
+  const signedUser=$('#signedUser');if(signedUser)signedUser.textContent='@'+profile.username;
+  const {data:isAdmin}=await supabase.rpc('is_site_admin');if(isAdmin)$('#adminLink')?.classList.remove('hidden');
+  const initials=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+  const avatarColor=`linear-gradient(145deg,${/^#[0-9a-f]{6}$/i.test(profile.avatar_color||'')?profile.avatar_color:'#3988e8'},#243957)`;
+  ['profileAvatar','profileAvatarLarge'].forEach(id=>{const el=$('#'+id);if(el){el.textContent=initials;el.style.background=avatarColor}});
+  ['summaryName','profileCardName'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=name});
+  ['summaryUsername','profileCardUsername'].forEach(id=>{const el=$('#'+id);if(el)el.textContent='@'+profile.username});
   $('#profileName').value=profile.display_name||'';
   $('#profileUsername').value='@'+profile.username;
   $('#profileAbout').value=profile.about||'';
@@ -22,9 +23,10 @@ async function init(){
     if(!display_name){$('#profileError').textContent='Укажи имя для профиля.';return}
     const {data,error}=await supabase.from('profiles').update({display_name,about}).eq('id',session.user.id).select().single();
     if(error){$('#profileError').textContent=error.message;return}
-    $('#summaryName').textContent=data.display_name;
-    $('#profileAvatar').textContent=data.display_name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-    const btn=e.submitter;btn.innerHTML='Сохранено ✓';setTimeout(()=>btn.innerHTML='Сохранить изменения <span>↗</span>',1800);
+    const initials=data.display_name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+    ['summaryName','profileCardName'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=data.display_name});
+    ['profileAvatar','profileAvatarLarge'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=initials});
+    const btn=e.submitter;btn.innerHTML='Сохранено <svg class="ui-icon"><use href="icons.svg#i-check"/></svg>';setTimeout(()=>btn.innerHTML='Сохранить изменения <svg class="ui-icon"><use href="icons.svg#i-check"/></svg>',1800);
   });
   $('#logoutButton').addEventListener('click',async()=>{await supabase.auth.signOut();location.href='index.html'});
 }
