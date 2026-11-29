@@ -9,13 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script type="module" src="app.js?v=5"></script>
-  <script type="module" src="site-notice.js?v=1"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="site-notice.js?v=2"></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <main class="app-shell">
+    <nav class="app-rail" aria-label="Разделы"><a class="rail-brand" href="index.html" title="Dead Message"><span class="brand-mark"><i></i><i></i><i></i></span></a><a class="rail-link active" href="messages.html" title="Сообщения">▤</a><a class="rail-link" href="people.html" title="Контакты">♙</a><a class="rail-link" href="profile.html" title="Профиль">◉</a><a class="rail-link hidden" id="adminRailLink" href="admin.html" title="Админ-панель">⚙</a><span class="rail-spacer"></span><button class="rail-link theme-toggle" id="themeToggle" title="Сменить тему" aria-label="Сменить тему">☾</button></nav>
     <aside class="sidebar glass-panel" id="sidebar">
       <header class="brand-row">
         <a class="brand" href="index.html" aria-label="Dead Message"><span class="brand-mark"><i></i><i></i><i></i></span><span>dead<span class="brand-light">message</span></span></a>
@@ -54,6 +55,7 @@
         <div class="messages" id="messages"></div>
       </div>
       <div class="reply-banner hidden" id="replyBanner"><span><b id="replyAuthor">Ответ</b><small id="replyText"></small></span><button type="button" id="cancelReply" aria-label="Отменить ответ">×</button></div>
+      <div class="emoji-picker hidden" id="emojiPicker"><div class="emoji-picker-head"><strong>Эмодзи</strong><input type="search" id="emojiSearch" placeholder="Поиск эмодзи"></div><div class="emoji-categories" id="emojiCategories"><button class="selected" data-emoji-category="recent" title="Недавние">◷</button><button data-emoji-category="faces" title="Смайлы">☺</button><button data-emoji-category="animals" title="Животные">🐻</button><button data-emoji-category="food" title="Еда">🍓</button><button data-emoji-category="activities" title="Активности">⚽</button><button data-emoji-category="travel" title="Путешествия">✈</button><button data-emoji-category="objects" title="Предметы">💡</button><button data-emoji-category="symbols" title="Символы">♡</button><button data-emoji-category="custom" title="Мои эмодзи">✦</button></div><div class="emoji-grid" id="emojiGrid"></div></div>
       <form class="composer hidden" id="composer">
         <input id="fileInput" type="file" hidden accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,audio/webm,audio/ogg,audio/mpeg,audio/mp4,application/pdf,text/plain">
         <button type="button" class="composer-attach" id="attachBtn" aria-label="Прикрепить файл" title="Прикрепить файл">⌁</button>
