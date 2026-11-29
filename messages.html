@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=5">
-  <script type="module" src="app.js?v=8"></script>
+  <script type="module" src="app.js?v=9"></script>
   <script type="module" src="site-notice.js?v=3"></script>
-  <link rel="stylesheet" href="refresh-ui.css?v=2">
+  <link rel="stylesheet" href="refresh-ui.css?v=3">
 </head>
 <body class="chat-page"><script>try{if(localStorage.getItem('dead-message-theme')==='dark')document.body.classList.add('chat-dark')}catch(_){}</script>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -31,7 +31,7 @@
       </div>
       <nav class="side-nav" aria-label="Основная навигация"><a class="active" href="messages.html"><svg><use href="icons.svg?v=2#i-chat"/></svg>Сообщения</a><a href="people.html"><svg><use href="icons.svg?v=2#i-users"/></svg>Контакты</a><a href="profile.html"><svg><use href="icons.svg?v=2#i-user"/></svg>Профиль</a><a href="admin.html" id="adminNavLink" class="hidden"><svg><use href="icons.svg?v=2#i-settings"/></svg>Управление</a><button type="button" class="theme-toggle"><svg><use href="icons.svg?v=2#i-moon"/></svg>Тема</button></nav>
       <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="chatSearch" type="search" placeholder="Поиск по чатам" autocomplete="off"><kbd>⌘ K</kbd></div>
-      <div class="list-heading"><span>СООБЩЕНИЯ</span><button id="filterUnread" class="text-filter">все</button></div>
+      <div class="list-heading"><span>ДИАЛОГИ</span><span class="conversation-count" id="conversationCount"></span></div><div class="chat-filters" role="tablist" aria-label="Фильтр диалогов"><button type="button" class="active" data-chat-filter="all" role="tab" aria-selected="true">Все</button><button type="button" data-chat-filter="unread" role="tab" aria-selected="false">Непрочитанные <span id="unreadChatCount"></span></button><button type="button" data-chat-filter="groups" role="tab" aria-selected="false">Группы</button></div>
       <div class="chat-list" id="chatList"><div class="list-empty"><span class="empty-orbit"><svg><use href="icons.svg?v=2#i-chat"/></svg></span><p>Пока здесь тихо</p><small>Найди человека, чтобы начать разговор.</small><button class="soft-button" id="firstChatBtn">Новый диалог <svg class="ui-icon"><use href="icons.svg?v=2#i-arrow-right"/></svg></button></div></div>
       <footer class="sidebar-footer"><span class="secure-dot"></span> личное пространство <span class="footer-version">v1.0</span></footer>
     </aside>
@@ -62,10 +62,11 @@
         <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Напиши что-нибудь…" aria-label="Сообщение"></textarea>
         <button type="button" class="composer-extra" id="emojiBtn" aria-label="Добавить эмодзи" title="Эмодзи"><svg><use href="icons.svg?v=2#i-smile"/></svg></button>
         <button type="button" class="composer-extra record-btn" id="recordBtn" aria-label="Записать голосовое" title="Записать голосовое"><svg><use href="icons.svg?v=2#i-mic"/></svg></button>
-        <span class="composer-hint">Enter ↵</span><button class="send-button" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="m5 12 14-7-4.5 14-3-5-6.5-2Z"/><path d="m11.5 14 3.5-4"/></svg></button>
+        <span class="composer-hint">Enter ↵</span><button class="send-button" id="sendButton" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="m5 12 14-7-4.5 14-3-5-6.5-2Z"/><path d="m11.5 14 3.5-4"/></svg></button>
       </form>
       <div class="attachment-hint" id="attachmentHint"></div>
       <div class="mobile-safe"></div>
+      <div class="drop-overlay" id="dropOverlay" aria-hidden="true"><div><svg><use href="icons.svg?v=2#i-paperclip"/></svg></div><strong>Отпусти, чтобы прикрепить</strong><span>Фото, видео и файлы до 10 МБ</span></div>
     </section>
   </main>
 
