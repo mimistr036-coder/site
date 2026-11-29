@@ -2,7 +2,7 @@ import { supabase } from './supabase-client.js';
 import { installProfileViewer } from './profile-viewer.js';
 installProfileViewer();
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon=(name)=>`<svg class="ui-icon"><use href="icons.svg?v=2#i-${name}"/></svg>`;
+const icon=(name)=>`<svg class="ui-icon"><use href="icons.svg?v=3#i-${name}"/></svg>`;
 const color=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#8174e8';let timer,groupTimer;const selected=new Map();
 function avatar(p){const name=p.display_name||p.username||'?',src=p.avatar_path?supabase.storage.from('dm-avatars').getPublicUrl(p.avatar_path).data.publicUrl:null;return `<span class="avatar profile-target" data-profile-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Профиль ${esc(name)}" style="background:linear-gradient(145deg,${color(p.avatar_color)},#34364b)"><span>${esc(name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</span>${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`}
 function empty(box,text){box.innerHTML=`<div class="search-prompt">${esc(text)}</div>`}
