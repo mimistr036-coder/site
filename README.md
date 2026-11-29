@@ -10,7 +10,7 @@ Dead Message — веб-мессенджер в духе Telegram: единый 
 - Эмодзи-пикер с категориями, поиском, недавними и кастомным паком; тема и недавние сохраняются в Supabase.
 - `profile.html` — настройки профиля; администратору доступна ссылка в панель.
 - `about.html` — информация о приватности.
-- `admin.html` — сводка, роли/блокировки/удаление пользователей, модерация сообщений, управление чатами, объявления, регистрация, журнал действий и загрузка кастомных эмодзи.
+- `admin.html` — XenForo-inspired панель: сводка, роли/блокировки/удаление пользователей, модерация сообщений, управление чатами, публичное название и описание сайта, объявление, регистрация, отображение Google-кнопки, журнал действий и загрузка кастомных эмодзи.
 - `icons.svg` — локальный набор Lucide SVG-иконок (лицензия в `assets/LUCIDE-LICENSE.txt`).
 - `supabase-client.js` — URL проекта и только публичный anon key. Secret/service-role ключ в клиентский код добавлять нельзя.
 
@@ -38,7 +38,9 @@ Workflow `.github/workflows/pages.yml` публикует HTML/CSS/JS, Lucide SV
 
 ## Supabase и миграции
 
-`database.sql` — полный SQL для нового проекта. В подключённом Supabase уже применены миграции `database-v1.1.sql`, `database-v1.2.sql`, `database-v2-admin.sql`, `database-v2.1-settings.sql`, `database-v2.2-admin-storage.sql`, `database-v2.3-registration-guard.sql` и `database-v3-emoji-settings.sql`. Они создают приватное хранилище, группы, модерацию, настройки, кастомные эмодзи и ограниченные admin RPC.
+`database.sql` — полный SQL для нового проекта. Для существующего проекта применяй последовательные migration-файлы, если их изменения ещё не развёрнуты. v5 (`database-v5-admin-controls.sql`) добавляет защищённое управление брендингом и параметрами входа; эта миграция уже применена к подключённой базе Supabase. Миграция v4 расширяет схему аватаров. Более ранние настройки и admin RPC находятся в `database-v1.1.sql`–`database-v3-emoji-settings.sql`.
+
+Переключатель Google в панели показывает/скрывает кнопку входа. Для фактической OAuth-авторизации нужны Google OAuth Client ID и Secret в **Supabase → Authentication → Providers → Google**; секреты намеренно не принимаются и не сохраняются в браузерной админке. Сейчас в подключённом Supabase Google provider отключён и credentials ещё не заданы. Добавь в Google OAuth redirect URI `https://hbjvxuxjpfhkqzpdoanr.supabase.co/auth/v1/callback`, а в Supabase разреши URL сайта в redirect allow list.
 
 Регистрация сейчас работает без подтверждения email, поскольку SMTP ещё не подключён. Перед публичным запуском рекомендуется подключить SMTP и включить подтверждение почты.
 
